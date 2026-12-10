@@ -34,6 +34,14 @@ class PublicacionApiService {
   static final Uri _baseUrl =
       Uri.parse('https://jsonplaceholder.typicode.com/posts');
 
+  /// El dataset real de JSONPlaceholder tiene exactamente 100 publicaciones
+  /// (ids 1 a 100). Toda publicación creada en la app recibe el id 101 (ver
+  /// `crear`), que **no existe de verdad en el servidor**: un PUT o DELETE a
+  /// `/posts/101` responde 404 (se comprobó manualmente contra la API real).
+  /// Por eso `actualizar` y `eliminar` detectan un id fuera de ese rango y
+  /// aplican el cambio solo en memoria, sin llamar a la API.
+  static const int _maxIdReal = 100;
+
   /// GET /posts — lista todas las publicaciones.
   Future<List<Publicacion>> listar() async {
     final respuesta = await _client.get(_baseUrl);
@@ -69,7 +77,14 @@ class PublicacionApiService {
   }
 
   /// PUT /posts/{id} — reemplaza una publicación existente.
+  ///
+  /// Si el id es mayor a 100 (fue creado en esta sesión), se actualiza solo
+  /// en memoria: ver la nota de [_maxIdReal].
   Future<Publicacion> actualizar(Publicacion publicacion) async {
+    if (publicacion.id > _maxIdReal) {
+      return publicacion;
+    }
+
     final url = Uri.parse('$_baseUrl/${publicacion.id}');
     final respuesta = await _client.put(
       url,
@@ -88,7 +103,14 @@ class PublicacionApiService {
   }
 
   /// DELETE /posts/{id} — elimina una publicación.
+  ///
+  /// Si el id es mayor a 100 (fue creado en esta sesión), se elimina solo
+  /// en memoria: ver la nota de [_maxIdReal].
   Future<void> eliminar(int id) async {
+    if (id > _maxIdReal) {
+      return;
+    }
+
     final url = Uri.parse('$_baseUrl/$id');
     final respuesta = await _client.delete(url);
 

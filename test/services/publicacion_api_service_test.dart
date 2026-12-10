@@ -101,6 +101,27 @@ void main() {
       expect(actualizada.titulo, 'Editada');
       expect(actualizada.id, 5);
     });
+
+    test(
+        'no llama a la API si el id es mayor a 100 (creado en esta sesión, '
+        'no existe de verdad en el servidor)', () async {
+      var llamado = false;
+      final cliente = MockClient((request) async {
+        llamado = true;
+        return http.Response('', 404);
+      });
+      final servicio = PublicacionApiService(client: cliente);
+
+      final actualizada = await servicio.actualizar(const Publicacion(
+        id: 101,
+        usuarioId: 1,
+        titulo: 'Editada localmente',
+        cuerpo: 'Contenido editado',
+      ));
+
+      expect(llamado, isFalse);
+      expect(actualizada.titulo, 'Editada localmente');
+    });
   });
 
   group('PublicacionApiService.eliminar', () {
@@ -124,7 +145,22 @@ void main() {
       final cliente = MockClient((request) async => http.Response('', 404));
       final servicio = PublicacionApiService(client: cliente);
 
-      expect(() => servicio.eliminar(999), throwsA(isA<ApiException>()));
+      expect(() => servicio.eliminar(42), throwsA(isA<ApiException>()));
+    });
+
+    test(
+        'no llama a la API si el id es mayor a 100 (creado en esta sesión, '
+        'no existe de verdad en el servidor)', () async {
+      var llamado = false;
+      final cliente = MockClient((request) async {
+        llamado = true;
+        return http.Response('', 404);
+      });
+      final servicio = PublicacionApiService(client: cliente);
+
+      await servicio.eliminar(101);
+
+      expect(llamado, isFalse);
     });
   });
 }
