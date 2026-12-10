@@ -36,10 +36,14 @@ class PublicacionApiService {
 
   /// El dataset real de JSONPlaceholder tiene exactamente 100 publicaciones
   /// (ids 1 a 100). Toda publicación creada en la app recibe el id 101 (ver
-  /// `crear`), que **no existe de verdad en el servidor**: un PUT o DELETE a
-  /// `/posts/101` responde 404 (se comprobó manualmente contra la API real).
-  /// Por eso `actualizar` y `eliminar` detectan un id fuera de ese rango y
-  /// aplican el cambio solo en memoria, sin llamar a la API.
+  /// `crear`), que **no existe de verdad en el servidor**. Se comprobó
+  /// manualmente contra la API real (ver `docs/evidencias/api-jsonplaceholder.txt`):
+  /// un PUT a `/posts/101` responde 404, mientras que un DELETE al mismo id
+  /// responde 200 igual (el servidor de pruebas no valida existencia antes
+  /// de "borrar"). Para no depender de ese comportamiento inconsistente y
+  /// no verificado para ids inventados, `actualizar` y `eliminar` tratan
+  /// cualquier id fuera de 1-100 como local: aplican el cambio solo en
+  /// memoria, sin llamar a la API.
   static const int _maxIdReal = 100;
 
   /// GET /posts — lista todas las publicaciones.

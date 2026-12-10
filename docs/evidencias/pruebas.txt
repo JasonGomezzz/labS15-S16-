@@ -1,0 +1,35 @@
+00:00 +0: loading /Users/jason/dev/labS15-S16-/test/utils/formato_test.dart
+00:00 +0: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +1: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +2: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +3: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +4: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +5: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +6: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +7: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +8: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +9: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +10: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +11: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +12: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +13: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +14: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +15: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +16: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +17: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +18: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +19: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +20: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +21: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +22: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +23: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +24: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +25: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +26: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +27: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +28: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra el estado vacío cuando la API no tiene publicaciones
+00:00 +29: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra la lista obtenida de la API
+00:00 +30: /Users/jason/dev/labS15-S16-/test/widget_test.dart: filtra la lista al escribir en el buscador
+00:00 +31: /Users/jason/dev/labS15-S16-/test/widget_test.dart: muestra errores de validación con un título inválido
+00:00 +32: /Users/jason/dev/labS15-S16-/test/widget_test.dart: crea una publicación y la muestra en la lista
+00:00 +33: All tests passed!
