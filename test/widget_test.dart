@@ -73,9 +73,9 @@ void main() {
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
 
-    await tester.enterText(find.widgetWithText(TextFormField, 'Título'), 'xx');
+    await tester.enterText(find.byKey(const Key('campo-titulo')), 'xx');
     await tester.enterText(
-      find.widgetWithText(TextFormField, 'Contenido'),
+      find.byKey(const Key('campo-contenido')),
       'Contenido suficientemente largo',
     );
     await tester.tap(find.text('Crear publicación'));
@@ -107,11 +107,11 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.enterText(
-      find.widgetWithText(TextFormField, 'Título'),
+      find.byKey(const Key('campo-titulo')),
       'Mi primera publicación',
     );
     await tester.enterText(
-      find.widgetWithText(TextFormField, 'Contenido'),
+      find.byKey(const Key('campo-contenido')),
       'Contenido suficientemente largo para pasar la validación.',
     );
     await tester.tap(find.text('Crear publicación'));

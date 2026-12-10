@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/publicacion.dart';
 import '../services/publicacion_api_service.dart';
+import '../theme/app_theme.dart';
 import '../utils/formato.dart';
 import 'publicacion_form_screen.dart';
 
@@ -104,14 +105,15 @@ class _PublicacionesScreenState extends State<PublicacionesScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Eliminar publicación'),
-        content: Text('¿Eliminar "${publicacion.titulo}"?'),
+        content: Text('Se eliminará "${publicacion.titulo}".'),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
             child: const Text('Cancelar'),
           ),
-          FilledButton(
+          TextButton(
             onPressed: () => Navigator.of(context).pop(true),
+            style: TextButton.styleFrom(foregroundColor: AppColors.danger),
             child: const Text('Eliminar'),
           ),
         ],
@@ -162,64 +164,57 @@ class _PublicacionesScreenState extends State<PublicacionesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Publicaciones'),
-      ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-            child: TextField(
-              controller: _buscadorController,
-              decoration: const InputDecoration(
-                labelText: 'Buscar por título o contenido',
-                prefixIcon: Icon(Icons.search),
-                border: OutlineInputBorder(),
+      backgroundColor: AppColors.paper,
+      body: SafeArea(
+        bottom: false,
+        child: CustomScrollView(
+          slivers: [
+            const SliverToBoxAdapter(child: _Cabecera()),
+            SliverToBoxAdapter(
+              child: _Buscador(
+                controller: _buscadorController,
+                onChanged: (texto) => setState(() => _busqueda = texto),
               ),
-              onChanged: (texto) => setState(() => _busqueda = texto),
             ),
-          ),
-          if (!_cargando && _error == null)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'Mostrando ${_filtradas.length} de ${_publicaciones.length} publicaciones',
-                  style: Theme.of(context).textTheme.bodySmall,
+            if (!_cargando && _error == null)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 6),
+                  child: Text(
+                    'Mostrando ${_filtradas.length} de ${_publicaciones.length} publicaciones',
+                    style: AppText.sectionLabel,
+                  ),
                 ),
               ),
-            ),
-          Expanded(child: _contenido()),
-        ],
+            _contenidoSliver(),
+            const SliverToBoxAdapter(child: SizedBox(height: 96)),
+          ],
+        ),
       ),
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _irAFormulario(),
-        tooltip: 'Nueva publicación',
-        child: const Icon(Icons.add),
+        icon: const Icon(Icons.add),
+        label: const Text('Nueva publicación'),
       ),
     );
   }
 
-  Widget _contenido() {
+  Widget _contenidoSliver() {
     if (_cargando) {
-      return const Center(child: CircularProgressIndicator());
+      return const SliverFillRemaining(
+        hasScrollBody: false,
+        child: Center(child: CircularProgressIndicator(color: AppColors.accent)),
+      );
     }
 
     if (_error != null) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.wifi_off, size: 48),
-              const SizedBox(height: 12),
-              Text('No se pudo cargar: $_error', textAlign: TextAlign.center),
-              const SizedBox(height: 12),
-              FilledButton(onPressed: _cargar, child: const Text('Reintentar')),
-            ],
-          ),
+      return SliverFillRemaining(
+        hasScrollBody: false,
+        child: _EstadoVacio(
+          icono: Icons.cloud_off_rounded,
+          titulo: 'No se pudo conectar',
+          mensaje: _error!,
+          accion: ('Reintentar', _cargar),
         ),
       );
     }
@@ -227,53 +222,232 @@ class _PublicacionesScreenState extends State<PublicacionesScreen> {
     final publicaciones = _filtradas;
 
     if (publicaciones.isEmpty) {
-      return Center(
-        child: Text(
-          _publicaciones.isEmpty
+      return SliverFillRemaining(
+        hasScrollBody: false,
+        child: _EstadoVacio(
+          icono: _publicaciones.isEmpty
+              ? Icons.auto_stories_outlined
+              : Icons.search_off_rounded,
+          titulo: _publicaciones.isEmpty
               ? 'No hay publicaciones todavía'
-              : 'No hay resultados para "$_busqueda"',
+              : 'Sin resultados',
+          mensaje: _publicaciones.isEmpty
+              ? 'Crea la primera con el botón de abajo.'
+              : 'Nada coincide con "$_busqueda".',
         ),
       );
     }
 
-    return RefreshIndicator(
-      onRefresh: _cargar,
-      child: ListView.separated(
-        padding: const EdgeInsets.symmetric(vertical: 8),
+    return SliverPadding(
+      padding: const EdgeInsets.only(top: 4),
+      sliver: SliverList.separated(
         itemCount: publicaciones.length,
-        separatorBuilder: (context, index) => const Divider(height: 1),
+        separatorBuilder: (context, index) => const Padding(
+          padding: EdgeInsets.only(left: 68),
+          child: Divider(height: 1),
+        ),
         itemBuilder: (context, index) {
           final publicacion = publicaciones[index];
           return Dismissible(
             key: ValueKey(publicacion.id),
             direction: DismissDirection.endToStart,
             background: Container(
-              color: Theme.of(context).colorScheme.errorContainer,
+              color: AppColors.dangerSoft,
               alignment: Alignment.centerRight,
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: const Icon(Icons.delete_outline),
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: const Icon(Icons.delete_outline_rounded,
+                  color: AppColors.danger),
             ),
             confirmDismiss: (_) async {
               await _confirmarEliminar(publicacion);
               return false; // la lista se actualiza por setState, no por Dismissible
             },
-            child: ListTile(
-              title: Text(publicacion.titulo,
-                  maxLines: 1, overflow: TextOverflow.ellipsis),
-              subtitle: Text(
-                '${Formato.autor(publicacion.usuarioId)} · ${Formato.resumen(publicacion.cuerpo)}',
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
+            child: _FilaPublicacion(
+              publicacion: publicacion,
               onTap: () => _irAFormulario(publicacion: publicacion),
-              trailing: IconButton(
-                icon: const Icon(Icons.delete_outline),
-                tooltip: 'Eliminar',
-                onPressed: () => _confirmarEliminar(publicacion),
-              ),
+              onEliminar: () => _confirmarEliminar(publicacion),
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+class _Cabecera extends StatelessWidget {
+  const _Cabecera();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Padding(
+      padding: EdgeInsets.fromLTRB(20, 12, 20, 0),
+      child: Text('Publicaciones', style: AppText.display),
+    );
+  }
+}
+
+class _Buscador extends StatelessWidget {
+  const _Buscador({required this.controller, required this.onChanged});
+
+  final TextEditingController controller;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+      child: Container(
+        height: 44,
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: AppColors.hairline),
+        ),
+        child: Row(
+          children: [
+            const Icon(Icons.search_rounded, size: 20, color: AppColors.inkFaint),
+            const SizedBox(width: 8),
+            Expanded(
+              child: TextField(
+                controller: controller,
+                onChanged: onChanged,
+                style: const TextStyle(fontSize: 16, color: AppColors.ink),
+                decoration: const InputDecoration(
+                  hintText: 'Buscar por título o contenido',
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _FilaPublicacion extends StatelessWidget {
+  const _FilaPublicacion({
+    required this.publicacion,
+    required this.onTap,
+    required this.onEliminar,
+  });
+
+  final Publicacion publicacion;
+  final VoidCallback onTap;
+  final VoidCallback onEliminar;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorAutor = AppColors.autor(publicacion.usuarioId);
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 12, 12, 12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _MonogramaAutor(usuarioId: publicacion.usuarioId, color: colorAutor),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    publicacion.titulo,
+                    style: AppText.itemTitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    Formato.resumen(publicacion.cuerpo, maxCaracteres: 92),
+                    style: AppText.body,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+            IconButton(
+              onPressed: onEliminar,
+              tooltip: 'Eliminar',
+              icon: const Icon(Icons.delete_outline_rounded,
+                  size: 20, color: AppColors.inkFaint),
+              visualDensity: VisualDensity.compact,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MonogramaAutor extends StatelessWidget {
+  const _MonogramaAutor({required this.usuarioId, required this.color});
+
+  final int usuarioId;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 38,
+      height: 38,
+      margin: const EdgeInsets.only(top: 2),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(11),
+      ),
+      alignment: Alignment.center,
+      child: Text(
+        '$usuarioId',
+        style: TextStyle(
+          fontFamily: '.SF Pro Text',
+          fontSize: 15,
+          fontWeight: FontWeight.w800,
+          color: color,
+        ),
+      ),
+    );
+  }
+}
+
+class _EstadoVacio extends StatelessWidget {
+  const _EstadoVacio({
+    required this.icono,
+    required this.titulo,
+    required this.mensaje,
+    this.accion,
+  });
+
+  final IconData icono;
+  final String titulo;
+  final String mensaje;
+  final (String, VoidCallback)? accion;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 40),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icono, size: 40, color: AppColors.inkFaint),
+            const SizedBox(height: 14),
+            Text(titulo, style: AppText.itemTitle, textAlign: TextAlign.center),
+            const SizedBox(height: 6),
+            Text(mensaje, style: AppText.body, textAlign: TextAlign.center),
+            if (accion != null) ...[
+              const SizedBox(height: 18),
+              TextButton(
+                onPressed: accion!.$2,
+                style: TextButton.styleFrom(foregroundColor: AppColors.accent),
+                child: Text(accion!.$1),
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }
