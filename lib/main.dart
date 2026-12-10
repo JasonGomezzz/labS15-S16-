@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'screens/publicaciones_screen.dart';
+import 'theme/app_theme.dart';
 
 void main() {
   runApp(const PublicacionesApp());
@@ -13,10 +14,8 @@ class PublicacionesApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Publicaciones',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
-        useMaterial3: true,
-      ),
+      debugShowCheckedModeBanner: false,
+      theme: buildAppTheme(),
       home: const PublicacionesScreen(),
     );
   }
