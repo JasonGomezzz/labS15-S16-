@@ -93,6 +93,8 @@ class _PublicacionFormScreenState extends State<PublicacionFormScreen> {
               TextFormField(
                 controller: _tituloController,
                 maxLength: 120,
+                autocorrect: false,
+                enableSuggestions: false,
                 decoration: const InputDecoration(
                   labelText: 'Título',
                   border: OutlineInputBorder(),
@@ -106,6 +108,8 @@ class _PublicacionFormScreenState extends State<PublicacionFormScreen> {
                 maxLength: 500,
                 minLines: 4,
                 maxLines: 8,
+                autocorrect: false,
+                enableSuggestions: false,
                 decoration: const InputDecoration(
                   labelText: 'Contenido',
                   border: OutlineInputBorder(),
