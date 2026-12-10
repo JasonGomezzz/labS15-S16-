@@ -124,6 +124,7 @@ Las pruebas del servicio y de la interfaz **no dependen de internet**: usan `Moc
 - **Autor como selector, no texto libre:** JSONPlaceholder solo tiene 10 usuarios de prueba (`userId` 1 a 10); un campo de texto libre podría enviar un `userId` sin sentido para la API.
 - **Solo iOS:** el proyecto se generó con `--platforms ios` porque la presentación se hace en el simulador de iPhone.
 - **Capa de servicio separada de la interfaz:** la pantalla no arma URLs ni decodifica JSON directamente; todo pasa por `PublicacionApiService`, lo que permite probar el CRUD completo con un `http.Client` simulado, sin red ni simulador.
+- **Identidad visual propia, no el tema por defecto de Material 3:** en vez del `ColorScheme.fromSeed(seedColor: Colors.indigo)` y los `ListTile` genéricos que trae Flutter por defecto, la app define su propio sistema de diseño en [`lib/theme/app_theme.dart`](lib/theme/app_theme.dart): fondo papel neutro, tinta oscura y un único acento verde pino, tipografía del sistema con una escala de tamaños y pesos propia, filas separadas por líneas finas (no tarjetas con sombra), un monograma de color por autor (10 usuarios de prueba de la API, cada uno con su propio color) y un formulario agrupado al estilo de los ajustes de iOS en vez de cajas de texto con borde genérico.
 
 ## Conclusiones (borrador)
 
